@@ -1,5 +1,7 @@
 # Tractor–Trailer Planning in Extremely Narrow Environments
 
+[Download ZIP](https://github.com/libai1943/Tractor-trailer-trajectory-planning-case-studies-ICRA-19/archive/refs/heads/master.zip) · [Getting started](#which-implementation-should-i-run) · [Guide](#file-guide) · [Citation](#citation-and-notices)
+
 **One optimal-control model for the entire articulated vehicle, solved through adaptive obstacle homotopy.**
 
 This repository accompanies Bai Li, Youmin Zhang, Tankut Acarman, Qi Kong, and Yue Zhang, **“Trajectory Planning for a Tractor with Multiple Trailers in Extremely Narrow Environments: A Unified Approach,”** *ICRA 2019*, pp. 8557–8562. [Paper / DOI](https://doi.org/10.1109/ICRA.2019.8793955).
@@ -7,6 +9,16 @@ This repository accompanies Bai Li, Youmin Zhang, Tankut Acarman, Qi Kong, and Y
 ![Computed tractor and trailer trajectories, adaptive homotopy history, and optimized profiles](docs/tractor_trailer_example.png)
 
 The figure comes from an actual C++ solve of original **case 1**: one tractor and three trailers pass between two obstacles and finish inside the dashed parking box. Crosses in the homotopy plot are rejected trial subproblems; the next attempt uses a smaller increment.
+
+## Which implementation should I run?
+
+| Goal | Start with | What you can observe |
+|---|---|---|
+| Reproduce the illustrated two-obstacle maneuver | [C++ case 1](cpp/src/main.cpp) | A trajectory CSV and a log of accepted and rejected obstacle-scale trials. |
+| Change the initial assembly or try the other two maps | [MATLAB driver](RunMe.m) | Three scene definitions and an editable terminal box center. |
+| Trace the continuation step by step | [MATLAB homotopy loop](AdaptivelyHomotopicWarmStartingApproach.m) | A failed trial keeps the last accepted scale and halves the next increment. |
+
+In the MATLAB plots, figure 101 records the accepted scale **at the start of each trial**, while figure 102 records the attempted step size. The final successful update to 1 happens after the last history entry. Read the loop's `is_success` flag alongside the plots when checking completion.
 
 ## Why adaptive homotopy?
 
